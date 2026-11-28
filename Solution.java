@@ -103,3 +103,128 @@ public class RailwayBooking {
         sc.close();
     }
 }
+
+import java.util.Scanner;
+
+public class ShoppingCart {
+
+    static String[] products = new String[10];
+    static double[] prices = new double[10];
+    static int count = 0;
+
+    static void addProduct(String name, double price) {
+        if (price <= 0 || count == products.length) {
+            System.out.println("Invalid price or cart is full!");
+            return;
+        }
+
+        products[count] = name;
+        prices[count] = price;
+        count++;
+
+        System.out.println("Product added successfully!");
+    }
+
+    static void viewCart() {
+        if (count == 0) {
+            System.out.println("Your cart is empty!");
+            return;
+        }
+
+        System.out.println("\n===== YOUR CART =====");
+
+        for (int i = 0; i < count; i++) {
+            System.out.println(
+                (i + 1) + ". " + products[i] + " - ₹" + prices[i]
+            );
+        }
+    }
+
+    static void removeProduct(String name) {
+        for (int i = 0; i < count; i++) {
+
+            if (products[i].equalsIgnoreCase(name)) {
+
+                for (int j = i; j < count - 1; j++) {
+                    products[j] = products[j + 1];
+                    prices[j] = prices[j + 1];
+                }
+
+                count--;
+                System.out.println("Product removed!");
+                return;
+            }
+        }
+
+        System.out.println("Product not found!");
+    }
+
+    static void checkout() {
+        double total = 0;
+
+        for (int i = 0; i < count; i++) {
+            total += prices[i];
+        }
+
+        System.out.println("\n===== FINAL BILL =====");
+        System.out.println("Total Amount: ₹" + total);
+        System.out.println("Thank you for shopping!");
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n===== SHOPPING CART =====");
+            System.out.println("1. Add Product");
+            System.out.println("2. View Cart");
+            System.out.println("3. Remove Product");
+            System.out.println("4. Checkout");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter product name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter price: ₹");
+                    double price = sc.nextDouble();
+
+                    addProduct(name, price);
+                    break;
+
+                case 2:
+                    viewCart();
+                    break;
+
+                case 3:
+                    System.out.print("Enter product name: ");
+                    String removeName = sc.nextLine();
+
+                    removeProduct(removeName);
+                    break;
+
+                case 4:
+                    checkout();
+                    break;
+
+                case 5:
+                    System.out.println("Goodbye!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}
