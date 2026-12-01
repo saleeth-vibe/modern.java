@@ -488,3 +488,153 @@ public class EmployeeAttendance {
         sc.close();
     }
                         }
+
+import java.util.Scanner;
+
+public class HotelReservation {
+
+    static String[] guests = new String[5];
+    static int[] roomNumbers = new int[5];
+    static int count = 0;
+
+    static void bookRoom(String name, int room) {
+
+        if (count == guests.length) {
+            System.out.println("Hotel is fully booked!");
+            return;
+        }
+
+        if (room < 1 || room > 5) {
+            System.out.println("Invalid room number!");
+            return;
+        }
+
+        for (int i = 0; i < count; i++) {
+            if (roomNumbers[i] == room) {
+                System.out.println("Room already booked!");
+                return;
+            }
+        }
+
+        guests[count] = name;
+        roomNumbers[count] = room;
+        count++;
+
+        System.out.println("Room booked successfully!");
+    }
+
+    static void viewBookings() {
+
+        if (count == 0) {
+            System.out.println("No bookings available!");
+            return;
+        }
+
+        System.out.println("\n===== HOTEL BOOKINGS =====");
+
+        for (int i = 0; i < count; i++) {
+            System.out.println(
+                "Guest: " + guests[i] +
+                " | Room: " + roomNumbers[i]
+            );
+        }
+    }
+
+    static void cancelBooking(int room) {
+
+        for (int i = 0; i < count; i++) {
+
+            if (roomNumbers[i] == room) {
+
+                for (int j = i; j < count - 1; j++) {
+                    guests[j] = guests[j + 1];
+                    roomNumbers[j] = roomNumbers[j + 1];
+                }
+
+                count--;
+                System.out.println("Booking cancelled!");
+                return;
+            }
+        }
+
+        System.out.println("Booking not found!");
+    }
+
+    static void availableRooms() {
+
+        System.out.println("\n===== AVAILABLE ROOMS =====");
+
+        for (int room = 1; room <= 5; room++) {
+
+            boolean booked = false;
+
+            for (int i = 0; i < count; i++) {
+                if (roomNumbers[i] == room) {
+                    booked = true;
+                    break;
+                }
+            }
+
+            if (!booked) {
+                System.out.println("Room " + room + " is available");
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n===== HOTEL RESERVATION =====");
+            System.out.println("1. Book Room");
+            System.out.println("2. View Bookings");
+            System.out.println("3. Cancel Booking");
+            System.out.println("4. Available Rooms");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter guest name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter room number (1-5): ");
+                    int room = sc.nextInt();
+
+                    bookRoom(name, room);
+                    break;
+
+                case 2:
+                    viewBookings();
+                    break;
+
+                case 3:
+                    System.out.print("Enter room number: ");
+                    int cancelRoom = sc.nextInt();
+
+                    cancelBooking(cancelRoom);
+                    break;
+
+                case 4:
+                    availableRooms();
+                    break;
+
+                case 5:
+                    System.out.println("Thank you for visiting!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+                        }
