@@ -86,3 +86,133 @@ public class LibraryManagement {
         sc.close();
     }
               }
+import java.util.Scanner;
+
+public class HospitalManagement {
+
+    static String[] patients = new String[10];
+    static int[] patientIds = new int[10];
+    static int count = 0;
+
+    static void addPatient(String name, int id) {
+        if (count == patients.length) {
+            System.out.println("Hospital record is full!");
+            return;
+        }
+
+        for (int i = 0; i < count; i++) {
+            if (patientIds[i] == id) {
+                System.out.println("Patient ID already exists!");
+                return;
+            }
+        }
+
+        patients[count] = name;
+        patientIds[count] = id;
+        count++;
+
+        System.out.println("Patient registered successfully!");
+    }
+
+    static void viewPatients() {
+        if (count == 0) {
+            System.out.println("No patient records found!");
+            return;
+        }
+
+        System.out.println("\n===== PATIENT RECORDS =====");
+
+        for (int i = 0; i < count; i++) {
+            System.out.println(
+                "ID: " + patientIds[i] +
+                " | Name: " + patients[i]
+            );
+        }
+    }
+
+    static void searchPatient(int id) {
+        for (int i = 0; i < count; i++) {
+            if (patientIds[i] == id) {
+                System.out.println("Patient found: " + patients[i]);
+                return;
+            }
+        }
+
+        System.out.println("Patient not found!");
+    }
+
+    static void dischargePatient(int id) {
+        for (int i = 0; i < count; i++) {
+            if (patientIds[i] == id) {
+
+                for (int j = i; j < count - 1; j++) {
+                    patients[j] = patients[j + 1];
+                    patientIds[j] = patientIds[j + 1];
+                }
+
+                count--;
+                System.out.println("Patient discharged successfully!");
+                return;
+            }
+        }
+
+        System.out.println("Patient not found!");
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n===== HOSPITAL MANAGEMENT =====");
+            System.out.println("1. Register Patient");
+            System.out.println("2. View Patients");
+            System.out.println("3. Search Patient");
+            System.out.println("4. Discharge Patient");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter patient ID: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter patient name: ");
+                    String name = sc.nextLine();
+
+                    addPatient(name, id);
+                    break;
+
+                case 2:
+                    viewPatients();
+                    break;
+
+                case 3:
+                    System.out.print("Enter patient ID: ");
+                    searchPatient(sc.nextInt());
+                    break;
+
+                case 4:
+                    System.out.print("Enter patient ID: ");
+                    dischargePatient(sc.nextInt());
+                    break;
+
+                case 5:
+                    System.out.println("Thank you!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+            }
