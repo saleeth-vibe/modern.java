@@ -228,3 +228,66 @@ public class ShoppingCart {
         sc.close();
     }
 }
+
+import java.util.Scanner;
+
+public class QuizCompetition {
+
+    static int score = 0;
+
+    static void askQuestion(
+        Scanner sc, String question,
+        String option1, String option2,
+        String option3, int correctAnswer
+    ) {
+        System.out.println("\n" + question);
+        System.out.println("1. " + option1);
+        System.out.println("2. " + option2);
+        System.out.println("3. " + option3);
+
+        System.out.print("Your answer: ");
+        int answer = sc.nextInt();
+
+        if (answer == correctAnswer) {
+            System.out.println("Correct! +10 points");
+            score += 10;
+        } else {
+            System.out.println("Wrong answer!");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("===== JAVA QUIZ COMPETITION =====");
+
+        askQuestion(sc, "1. Which language runs on JVM?",
+                "Python", "Java", "C", 2);
+
+        askQuestion(sc, "2. Which keyword creates an object?",
+                "class", "static", "new", 3);
+
+        askQuestion(sc, "3. Which data type stores true or false?",
+                "boolean", "int", "String", 1);
+
+        askQuestion(sc, "4. Which loop executes at least once?",
+                "for", "while", "do-while", 3);
+
+        askQuestion(sc, "5. Which method starts Java execution?",
+                "start()", "main()", "run()", 2);
+
+        System.out.println("\n===== FINAL RESULT =====");
+        System.out.println("Your Score: " + score + "/50");
+
+        if (score == 50) {
+            System.out.println("Excellent! Perfect Score!");
+        } else if (score >= 30) {
+            System.out.println("Good Job!");
+        } else {
+            System.out.println("Keep Practicing!");
+        }
+
+        sc.close();
+    }
+    }
