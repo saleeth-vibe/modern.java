@@ -1027,3 +1027,90 @@ public class TodoList {
         sc.close();
     }
 }
+
+import java.util.Scanner;
+
+public class TodoList {
+
+    static String[] tasks = new String[5];
+    static int count = 0;
+
+    static void addTask(String task) {
+        if (count < tasks.length) {
+            tasks[count] = task;
+            count++;
+            System.out.println("Task added!");
+        } else {
+            System.out.println("Task list is full!");
+        }
+    }
+
+    static void viewTasks() {
+        if (count == 0) {
+            System.out.println("No tasks available!");
+            return;
+        }
+
+        for (int i = 0; i < count; i++) {
+            System.out.println((i + 1) + ". " + tasks[i]);
+        }
+    }
+
+    static void deleteTask(int index) {
+        if (index >= 1 && index <= count) {
+            for (int i = index - 1; i < count - 1; i++) {
+                tasks[i] = tasks[i + 1];
+            }
+
+            count--;
+            System.out.println("Task deleted!");
+        } else {
+            System.out.println("Invalid task number!");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n===== TO-DO LIST =====");
+            System.out.println("1. Add Task");
+            System.out.println("2. View Tasks");
+            System.out.println("3. Delete Task");
+            System.out.println("4. Exit");
+
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter task: ");
+                    addTask(sc.nextLine());
+                    break;
+
+                case 2:
+                    viewTasks();
+                    break;
+
+                case 3:
+                    viewTasks();
+                    System.out.print("Enter task number: ");
+                    deleteTask(sc.nextInt());
+                    break;
+
+                case 4:
+                    System.out.println("Goodbye!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
